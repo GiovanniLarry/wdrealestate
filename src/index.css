@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply min-h-screen transition-colors duration-300;
+  }
+  
+  .dark body {
+    @apply bg-slate-900;
+  }
+  
+  body:not(.dark) {
+    @apply bg-white;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply backdrop-blur-lg shadow-xl transition-colors duration-300;
+  }
+  
+  .dark .glass {
+    @apply bg-slate-800/80 border border-slate-700;
+  }
+  
+  body:not(.dark) .glass {
+    @apply bg-white border border-gray-200;
+  }
+  
+  .glass-card {
+    @apply backdrop-blur-md shadow-lg hover:transition-all duration-300;
+  }
+  
+  .dark .glass-card {
+    @apply bg-slate-800/60 border border-slate-700 hover:bg-slate-800/80;
+  }
+  
+  body:not(.dark) .glass-card {
+    @apply bg-white border border-gray-200 hover:shadow-xl hover:border-gray-300;
+  }
+  
+  .glass-button {
+    @apply backdrop-blur-md transition-all duration-300;
+  }
+  
+  .dark .glass-button {
+    @apply bg-slate-700/50 border border-slate-600 hover:bg-slate-600/50;
+  }
+  
+  body:not(.dark) .glass-button {
+    @apply bg-gray-100 border border-gray-300 hover:bg-gray-200;
+  }
+  
+  .text-gradient {
+    @apply bg-gradient-to-r from-blue-600 to-amber-500 bg-clip-text text-transparent;
+  }
+  
+  .dark .text-gradient {
+    @apply from-blue-400 to-amber-400;
+  }
+}
